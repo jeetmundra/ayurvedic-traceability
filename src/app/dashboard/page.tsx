@@ -171,11 +171,11 @@ export default function DashboardPage() {
                         <div className="grid md:grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">GPS Location</label>
-                                <input value={location} onChange={e => setLocation(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+                                <input value={location} onChange={e => setLocation(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" suppressHydrationWarning />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">Quantity (kg)</label>
-                                <input value={quantity} onChange={e => setQuantity(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+                                <input value={quantity} onChange={e => setQuantity(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" suppressHydrationWarning />
                             </div>
                         </div>
 
@@ -213,11 +213,11 @@ export default function DashboardPage() {
                         <div className="grid md:grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">Species Name</label>
-                                <input value={species} onChange={e => setSpecies(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+                                <input value={species} onChange={e => setSpecies(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" suppressHydrationWarning />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">Herb Image URL / IPFS Hash</label>
-                                <input value={ipfs} onChange={e => setIpfs(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-xs" />
+                                <input value={ipfs} onChange={e => setIpfs(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-xs" suppressHydrationWarning />
                             </div>
                         </div>
 
@@ -236,7 +236,7 @@ export default function DashboardPage() {
                             </div>
                         )}
 
-                        <button disabled={loading} className="w-full md:w-auto bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg">
+                        <button disabled={loading} className="w-full md:w-auto bg-emerald-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg" suppressHydrationWarning>
                             {loading ? "Recording..." : "Record Harvest"}
                         </button>
                     </form>
@@ -267,6 +267,7 @@ export default function DashboardPage() {
                                         onChange={e => setCollectionIds(e.target.value)} 
                                         className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-sm" 
                                         placeholder="0, 1" 
+                                        suppressHydrationWarning
                                     />
                                 </div>
                             ) : (
@@ -277,12 +278,13 @@ export default function DashboardPage() {
                                         onChange={e => setBatchId(e.target.value)} 
                                         className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" 
                                         placeholder="0" 
+                                        suppressHydrationWarning
                                     />
                                 </div>
                             )}
                         </div>
 
-                        <button disabled={loading} className="w-full md:w-auto bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg">
+                        <button disabled={loading} className="w-full md:w-auto bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg" suppressHydrationWarning>
                             {loading ? "Processing..." : processType === "CREATE_BATCH" ? "Create Batch" : "Submit Processing Step"}
                         </button>
                     </form>
@@ -293,7 +295,7 @@ export default function DashboardPage() {
                         <div className="grid md:grid-cols-2 gap-6">
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">Batch ID</label>
-                                <input value={batchId} onChange={e => setBatchId(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-sm" placeholder="0" />
+                                <input value={batchId} onChange={e => setBatchId(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-sm" placeholder="0" suppressHydrationWarning />
                             </div>
                             <div>
                                 <label className="block text-sm font-medium mb-1 text-stone-700">Test Type</label>
@@ -308,13 +310,13 @@ export default function DashboardPage() {
                         <div className="flex items-center gap-6 bg-stone-50 p-4 rounded-xl border border-stone-100">
                             <span className="text-sm font-semibold text-stone-700">Result Status:</span>
                             <label className="flex items-center gap-2 cursor-pointer font-medium text-stone-800">
-                                <input type="radio" checked={passed} onChange={() => setPassed(true)} className="w-4 h-4 text-emerald-600 focus:ring-emerald-500" /> Passed
+                                <input type="radio" checked={passed} onChange={() => setPassed(true)} className="w-4 h-4 text-emerald-600 focus:ring-emerald-500" suppressHydrationWarning /> Passed
                             </label>
                             <label className="flex items-center gap-2 cursor-pointer font-medium text-stone-800">
-                                <input type="radio" checked={!passed} onChange={() => setPassed(false)} className="w-4 h-4 text-emerald-600 focus:ring-emerald-500" /> Failed
+                                <input type="radio" checked={!passed} onChange={() => setPassed(false)} className="w-4 h-4 text-emerald-600 focus:ring-emerald-500" suppressHydrationWarning /> Failed
                             </label>
                         </div>
-                        <button disabled={loading} className="w-full md:w-auto bg-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-purple-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg">
+                        <button disabled={loading} className="w-full md:w-auto bg-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-purple-700 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg" suppressHydrationWarning>
                             {loading ? "Submitting..." : "Submit Test Results"}
                         </button>
                     </form>
@@ -339,9 +341,9 @@ export default function DashboardPage() {
                     }} className="space-y-6">
                         <div>
                             <label className="block text-sm font-medium mb-1 text-stone-700">Batch ID to Finalize</label>
-                            <input value={batchId} onChange={e => setBatchId(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-sm" placeholder="0" />
+                            <input value={batchId} onChange={e => setBatchId(e.target.value)} className="w-full border border-stone-300 p-2.5 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none font-mono text-sm" placeholder="0" suppressHydrationWarning />
                         </div>
-                        <button disabled={loading} className="w-full md:w-auto bg-emerald-800 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-950 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg">
+                        <button disabled={loading} className="w-full md:w-auto bg-emerald-800 text-white px-8 py-3 rounded-lg font-bold hover:bg-emerald-950 disabled:opacity-50 transition-colors shadow-md hover:shadow-lg" suppressHydrationWarning>
                             {loading ? "Finalizing..." : "Finalize Batch"}
                         </button>
                     </form>

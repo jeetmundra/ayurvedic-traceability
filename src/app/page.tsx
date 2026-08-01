@@ -40,10 +40,12 @@ export default function Home() {
                                     className="w-full px-4 py-3 text-lg text-stone-800 outline-none placeholder:text-stone-400"
                                     value={batchId}
                                     onChange={(e) => setBatchId(e.target.value)}
+                                    suppressHydrationWarning
                                 />
                                 <button
                                     type="submit"
                                     className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
+                                    suppressHydrationWarning
                                 >
                                     <Search className="w-5 h-5" />
                                     Verify
